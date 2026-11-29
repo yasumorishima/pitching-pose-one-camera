@@ -25,6 +25,10 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   `tools/mutate_measures.sh` plants 10 formula defects, all caught.
 - 2026-11-01 (cloud): `python src/fetch.py` works in cloud — 8 videos + C3D (134,296,812 B) in 25 s, all 9 sha256
   equal to `inputs/download_manifest.json`; `work/` deleted afterwards.
+- 2026-11-29 (cloud): discussion only, nothing run. An outside video-based 3D reconstruction of broadcast
+  pitching footage (one fixed catcher-side three-quarter view) reported that elbow motion around release could
+  not be reproduced from that view — the failure this study expects for depth-heavy measures. Added task 7.
+  x.com cannot be fetched from cloud (DNS fails): ask the owner for screenshots.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -74,6 +78,10 @@ A3D) and measures are in `PLAN.md`.
    360 → ~50 fps input, frozen).
 5. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 6. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
+7. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
+   is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses
+   (geometry only), say which of the 8 cameras is closest to a broadcast view (catcher-side three-quarter,
+   centre-field) and report elbow measures around release for it. Still one throw: no population claims.
 
 ## How to run
 - In cloud: `pip install gdown==5.2.0 opencv-python-headless==4.10.0.84 ezc3d==1.7.2 rtmlib==0.0.16
