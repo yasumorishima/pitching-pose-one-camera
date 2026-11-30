@@ -27,7 +27,8 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
   Joints = segment origins: shoulder `*_uarm`, elbow `*_larm`, wrist `*_hand`, hip `*_thigh`, knee `*_shank`,
   ankle `*_foot`; plus `pelvis`, `torso`. Theia is markerless software, not ground truth. Theia's hip/shoulder
   are deep joint centres, COCO's are surface points.
-- **R2₋c = our triangulation over the other 7 cameras** (RANSAC-DLT, same detector). "Single view vs R2₋c" =
+- **R2₋c = our triangulation over the other 7 cameras** (RANSAC-DLT, same detector; declared 2026-11-30 in
+  `src/reference3d.py`: score ≥ 0.5, inlier ≤ 15 px, ≥ 3 inlier views, lags 0). "Single view vs R2₋c" =
   what is lost by geometry alone (shared detector bias cancels and is invisible there).
 - **Floor** = R2 (all 8) vs R1 on each measure = definition + detector difference; reported first.
 - Gate: R2 vs R1 median joint residual after similarity fit ≤ 5 cm (declared now). If it fails, stop; do not
