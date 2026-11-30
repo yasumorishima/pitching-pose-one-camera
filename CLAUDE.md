@@ -99,6 +99,11 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   3 new tests (48 pass), `tools/mutate_lift3d.sh` 4/4 caught. Lesson: an in-place sed mutation that keeps the
   file size, restored within the same second, leaves a stale `__pycache__` .pyc that Python keeps loading (a test
   failed on correct code); plant defects only in a temp copy (the `tools/mutate_*.sh` scripts do).
+- 2026-11-30 (cloud, seventh turn): owner chose option (i) for gate (e). Freeze prepared: `src/score.py` (FREEZE
+  constants, numpy zero-phase Butterworth, R2→R1 similarity, RMSE + events + sensitivity), PLAN.md "Freeze
+  declaration", empty `AMENDMENTS.md`. 6 new tests (54 pass); `tools/mutate_score.sh` 8/8 caught (3 survived at first:
+  reflection fix, similarity scale, ±2 window; tests strengthened). Dry run on dev cams 17/21 only (no reference
+  read): A2D/A3D values in range, e.g. cam17 A2D arm slot at release −44.8° (hand low at release).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -134,13 +139,8 @@ A3D) and measures are in `PLAN.md`.
    scoring: gate R2 vs R1 median joint residual ≤ 5 cm after similarity fit (R2 is in the camera-19 frame, m).
 4. (Done 2026-11-30.) R1 = `src/theia_ref.py` (+Z up confirmed; lead foot right; foot contact video 861,
    release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
-5. **A3D lifter: chosen (MotionBERT-Lite, `src/lift3d.py`), but gate (e) failed** (arm bone-length CV 0.13–0.25 >
-   0.10 on dev cams 17/21). Owner decides before the freeze: (i) keep model and threshold, report A3D with
-   "gate (e) failed" next to every A3D number (angles use bone directions, not lengths); (ii) declare a bone-length
-   normalisation (each bone rescaled to its median length along its own direction) and keep the gate on the raw
-   output; (iii) try the full MotionBERT checkpoint (forking on dev cams; would need a new declaration). Do not
-   change the threshold to pass.
-6. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
+5. (Done 2026-11-30.) Lifter MotionBERT-Lite; gate (e) failed on the arms; owner chose (i): report with the flag.
+6. **Freeze** (commit "FREEZE", 2026-11-30), then score once with `python src/score.py` (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
    is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses

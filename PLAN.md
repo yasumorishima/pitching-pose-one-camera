@@ -1,6 +1,7 @@
 # PLAN v2 — How much of a pitch's mechanics can one camera measure?
 
-Status: draft, not run. Nothing has been compared with a reference yet.
+Status: **frozen 2026-11-30** (section "Freeze declaration" and `src/score.py` FREEZE). Nothing had been compared
+with a reference before the freeze commit.
 v1 → v2: changes from an independent plan review, each checked against the OBP source files (see "Review log").
 
 ## Question
@@ -114,3 +115,25 @@ CC BY-NC; Ultralytics AGPL → not used)
 ## Review log
 - v2 (2026-11-01): opus plan review. Verified myself: `theia_alignment.json` note + `fit_cameras` 15–22 +
   `fit_code_available: false`; splat `theia.py` segment map and `data["rotations"]`; LICENSE-DATA wording.
+
+## Freeze declaration (2026-11-30, before any single-view measure was compared with a reference)
+All values live in `src/score.py` (`FREEZE`), `src/lift3d.py`, `src/reference3d.py`, `src/theia_ref.py`.
+- Throwing arm left, lead leg right. Events (video index): release 975, foot contact 861; sensitivity ±2 frames
+  (max |error|) and release 950 (OBP's statement). C3D offset +1 primary; 0 and +0.5 (linear interpolation).
+- Time-series window 800–1099 (RMSE over frames where both series are defined; n reported).
+- Filter: zero-phase 2nd-order Butterworth low-pass 20 Hz at 360 Hz on joint positions of every source (Theia also
+  smooths internally at 30 Hz). Keypoint score < 0.3 → that joint is undefined (A2D).
+- A2D: image vertical (0, −1). The planned "camera-corrected vertical" column is **dropped** (no time left to
+  define it without reading R1; noted here, not an amendment).
+- A3D: MotionBERT-Lite as in `src/lift3d.py`; lifter frame is image-aligned, so up = image up (0, −1, 0), the same
+  assumption a single uncalibrated camera has. Throw direction from its own ankles at foot contact. Gate (e) failed
+  on the dev cameras (arm bone-length CV 0.13–0.25 > 0.10): every A3D number carries the per-camera gate (e) flag
+  (owner's choice (i)).
+- R1: Theia segment origins, up +Z, own throw direction. Theia's segment-based ER is **not** reported (dropped).
+- R2 / R2₋c: `results/r2`, moved into Theia's lab frame by ONE similarity transform fitted R2(all) → R1 over
+  800–1099 on the 12 limb joints at offset +1, applied to every R2₋c; so R2's vertical, heading and scale come from
+  R1. Gate: median residual of that fit ≤ 5 cm, else stop.
+- Measures: `src/measures.py`; A2D gets stride, knee and elbow flexion, trunk tilt, arm slot; A3D and references
+  also hip–shoulder separation and layback proxy (elbow ≥ 30° flexed). Optional MediaPipe arm: **dropped**.
+- Cameras scored: 15, 16, 18, 19, 20, 22; dev cameras 17, 21 reported separately and marked "dev".
+- Detector rtmlib 0.0.16 Body balanced (sha256 in `src/score.py`), lifter weights sha256 in `src/lift3d.py`.
