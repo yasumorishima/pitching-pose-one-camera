@@ -55,6 +55,11 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
 ## Events and timing
 - Release = video frame 950 (OBP contributor, `release_keypoints.csv`). Foot contact from Theia foot-segment
   height/velocity with thresholds frozen on the development throws' detected ankles.
+- Frame index (decided 2026-11-30): every frame number in this project and in both OBP offsets is the 0-based
+  decoder index. Evidence: OBP `4d_reconstruction/obp4d/dataset.py` extracts with ffmpeg `select=between(n,…)`
+  and `-start_number <first>` (file number = ffmpeg's 0-based `n`); `splat/obp_splat/dataset.py` seeks with
+  OpenCV `CAP_PROP_POS_FRAMES` and its `--c3d_frame_offset` help reads "C3D array index minus decoded video
+  index"; our `detect2d.py` counts `cap.read()` from 0. The burned-in counter (index + 1) is not used.
 - C3D offset: 4d pipeline +1, splat 0, offset study minimum +0.5 frame. Primary +1 (declared); report 0, +0.5
   (interpolated), +1, and events ±2 frames as sensitivity.
 - One declared low-pass filter applied to every source (Theia smooths internally).

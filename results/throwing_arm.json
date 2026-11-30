@@ -1,0 +1,71 @@
+{
+ "declared_from": [
+  17,
+  21
+ ],
+ "throwing_arm": "l",
+ "score_min": 0.5,
+ "window": [
+  900,
+  999
+ ],
+ "ratio_min": 1.5,
+ "cameras": {
+  "cam15": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 6.84,
+    "r": 3.92
+   }
+  },
+  "cam16": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 9.27,
+    "r": 5.27
+   }
+  },
+  "cam17": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 9.72,
+    "r": 3.28
+   }
+  },
+  "cam18": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 7.14,
+    "r": 3.27
+   }
+  },
+  "cam19": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 11.2,
+    "r": 3.83
+   }
+  },
+  "cam20": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 11.32,
+    "r": 5.62
+   }
+  },
+  "cam21": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 15.11,
+    "r": 3.52
+   }
+  },
+  "cam22": {
+   "side": "l",
+   "p95_px_per_frame": {
+    "l": 7.71,
+    "r": 4.45
+   }
+  }
+ }
+}
