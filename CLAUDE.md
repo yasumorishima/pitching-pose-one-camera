@@ -67,6 +67,18 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   5 new tests (43 pass); `tools/mutate_reference.sh` plants 4 defects (no RANSAC, inlier test flipped, no
   minimum view count, no score filter), all caught. Looked at R2 reprojected into cams 17 and 21 at 900/950/975/
   1050 (`results/r2/reproj_r2_cam17_21.jpg`): on the body; cam21's own detections scatter at 1050.
+- 2026-11-30 (cloud, fifth turn): task 4, R1 from the Theia C3D (`src/theia_ref.py`; positions only, no angle or
+  measure computed or compared). C3D: 19 segments × 1,406 frames, 360 Hz, Theia 2023.1.0.3161, its filter 30 Hz,
+  no C3D events. Up: head > pelvis > both ankles in 100 % of frames along +Z (best other signed axis 13 %).
+  Lead foot = right as declared, but only when the path is measured 700 → release (right 1.10 m, left 0.92 m);
+  over 700–1199 the left foot wins (2.83 vs 1.25 m, back leg swings through after release), so the first rule
+  failed its own check and was changed to stop at release. Leg-lift peak video 609 (right ankle 728 mm, before the
+  2D window). Foot contact (`measures.foot_contact`, right ankle, tol 20 mm, release 975, offset +1) = **video
+  861** (offset 0: 862); the same rule on the right toes gives 859. Images of cams 17/21 over 750–900
+  (`results/r1/foot_contact_17_21.jpg`): the foot is near the floor from ~840 and flat by ~861, so 861 is the
+  foot-flat moment rather than first touch; kept as declared (toes 859 lies inside the ±2-frame sensitivity).
+  Joint arrays are written to `work/r1_joints.npz` only (not committed). 2 new tests (45 pass);
+  `tools/mutate_theia_ref.sh` 3/3 planted defects caught.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -100,10 +112,8 @@ A3D) and measures are in `PLAN.md`.
 2. (Done 2026-11-30.) Release = index 975 (owner chose option (ii); `PLAN.md`, Events and timing).
 3. (Built 2026-11-30.) R2 / R2₋c in `results/r2/` (`src/reference3d.py`). Still open, only inside the frozen
    scoring: gate R2 vs R1 median joint residual ≤ 5 cm after similarity fit (R2 is in the camera-19 frame, m).
-4. **R1**: Theia joint centres from `data["rotations"]` (ezc3d, 4×4×19×T, mm): shoulder `*_uarm`, elbow
-   `*_larm`, wrist `*_hand`, hip `*_thigh`, knee `*_shank`, ankle `*_foot`. Check +Z is up from the data
-   (without reading any measure). Events: release = video index 975 (950 as a sensitivity row);
-   foot contact = `measures.foot_contact` on the lead foot height.
+4. (Done 2026-11-30.) R1 = `src/theia_ref.py` (+Z up confirmed; lead foot right; foot contact video 861,
+   release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
 5. **A3D lifter**: choose (MotionBERT-Lite or RTMW3D-L; check code + weight licences from primary sources;
    360 → ~50 fps input, frozen).
 6. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
@@ -119,7 +129,8 @@ A3D) and measures are in `PLAN.md`.
   manifest; works in cloud, measured 2026-11-01), `python -m pytest -q tests`, `bash tools/mutate_measures.sh`, `python src/detect2d.py --cameras 17`.
 - No video needed (runs in "Default" too, measured 2026-11-30): `python src/sync_check.py [--plant 21:3]` (fetches
   the OBP calibration from raw.githubusercontent.com into `work/calibration`), `python src/throwing_arm.py`, `python src/reference3d.py [--plant 21:40]`
-  (~7 min for 9 sets, cloud), `bash tools/mutate_reference.sh`.
+  (~7 min for 9 sets, cloud), `bash tools/mutate_reference.sh`, `python src/theia_ref.py` (needs
+  `work/theia.c3d`), `bash tools/mutate_theia_ref.sh`.
 - On GitHub Actions: `inputs.yml` and `detect2d.yml` run on push to `main` of their own files; results are
   committed back by the bot (pull before pushing).
 - Not available: the OBP-CV MEGA backup listing (`megatools ls` asks for a login), so other Theia-scored
