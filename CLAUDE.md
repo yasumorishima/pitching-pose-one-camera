@@ -122,6 +122,11 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   with skeleton lines only (`tools/make_gif.py`: each camera's 2D skeleton + Theia joints projected into it with the
   inverse frozen similarity; 263 KB; frames 861 and 975 looked at). Same path, so the profile README shows the new
   one after merge. Rule from now on: no video pixels of the athlete in anything published (README, profile, GIFs).
+- 2026-11-30 (cloud, eighth turn): the 7 check images that were video crops showing the athlete (results/task1/*.jpg,
+  results/r1/foot_contact_17_21.jpg, results/r2/reproj_r2_cam17_21.jpg, results/a3d/lifted_cam17_21.jpg) were
+  removed from `main`; the log lines above that name them now refer to checks made by eye, with the numbers kept.
+  They (and the first GIF, commit of PR #12) remain in git history: removing them there needs a history rewrite
+  + force push, which cloud cannot do (owner's call, from local).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -144,7 +149,8 @@ A3D) and measures are in `PLAN.md`.
    versions + weight sha256). Changes after it go to `AMENDMENTS.md` with the reason; report both results.
 3. **Gates must be able to fail**: verify each new gate with a planted defect (see `tools/mutate_measures.sh`).
 4. **Look at images before handing anything over** (`tools/overlay.py`); give numbers with every figure.
-   Published figures (README, profile, GIFs) show skeleton lines only, never video pixels of the athlete (owner, 2026-11-30).
+   Check images made from video frames stay in `work/` or `overlays/` (git-ignored) and are **never committed**;
+   anything committed or published shows skeleton lines only, never video pixels of the athlete (owner, 2026-11-30).
 5. Licence: data CC BY-NC-SA 4.0 + **no use at all by employees/contractors of professional sports
    organizations**. Never commit videos, the C3D or model weights (weights come from research-only datasets).
    Numbers and figures derived from the data are CC BY-NC-SA 4.0; code MIT. Never name the club whose job
