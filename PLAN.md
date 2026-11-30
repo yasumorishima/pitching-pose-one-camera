@@ -53,8 +53,11 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
 - Primary metric: **RMSE over the whole time series (video frames 800–1099)** per measure; event values secondary.
 
 ## Events and timing
-- Release = video frame 950 (OBP contributor, `release_keypoints.csv`). **Open (2026-11-30):** the videos show
-  the ball leaving the hand at index ~975 (cam17), outside OBP's 935–964 keypoint window; to be decided before the freeze. Foot contact from Theia foot-segment
+- Release (decided 2026-11-30, owner chose option (ii)): the first video index at which a gap between ball and
+  fingers is visible, judged by eye on the dev cameras 17 and 21 only → **index 975** (both cameras: ball at the
+  fingertips at 974, gap at 975; `results/task1/release_17_21_970_978.jpg`). OBP's 950 (contributor,
+  `release_keypoints.csv`, window 935–964) shows the ball still in the hand in every camera looked at (17, 19, 21);
+  event values at 950 are reported as a sensitivity row, next to the declared ±2 frames. Foot contact from Theia foot-segment
   height/velocity with thresholds frozen on the development throws' detected ankles.
 - Frame index (decided 2026-11-30): every frame number in this project and in both OBP offsets is the 0-based
   decoder index. Evidence: OBP `4d_reconstruction/obp4d/dataset.py` extracts with ffmpeg `select=between(n,…)`

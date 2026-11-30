@@ -3,7 +3,7 @@
 Statistic (declared 2026-11-30 after a first look at raw maxima, which were spoiled by single-frame jumps):
 per camera, wrist keypoints with score >= SCORE_MIN, positions median-filtered over 3 consecutive frames (removes a
 one-frame jump; a median of speeds would not, since one bad frame makes two large speeds), frame-to-frame speed
-in px/frame, 95th percentile over frames 900-999 (release 950 +- 50). Decision per camera: the side whose value is
+in px/frame, 95th percentile over frames 900-999 (chosen around OBP's release 950; the declared release 975 is inside it). Decision per camera: the side whose value is
 at least RATIO_MIN times the other; otherwise "undecided". The arm is declared from the development cameras
 17 and 21 only and must agree on both; the other six are listed for information (2D only, no reference read).
 A mirrored video swaps the detector's left/right labels, so swapping the labels must flip the answer
