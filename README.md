@@ -8,9 +8,10 @@ One throw by one athlete — a case study, not a rule for every pitcher or every
 
 ![three single cameras vs Theia3D](results/score/one_camera.gif)
 
-*Knee and elbow flexion measured from each camera alone (2D image angle) next to the Theia3D value, video frames
-840–1000 of one 62.7 mph throw (foot contact 861, release 975). Data: OpenBiomechanics / Driveline Baseball,
-CC BY-NC-SA 4.0.*
+*Skeleton lines only (no video image of the athlete). Green: the 2D skeleton one camera sees (red = throwing
+arm); grey: Theia3D's joints projected into that camera. Numbers: knee and elbow flexion from that camera alone vs
+Theia3D, video frames 840–1000 of one 62.7 mph throw (foot contact 861, release 975). Data: OpenBiomechanics /
+Driveline Baseball, CC BY-NC-SA 4.0.*
 
 ## Results (RMSE over video frames 800–1099, against Theia3D)
 | camera (position relative to the throw) | knee flexion 2D / 3D lift | elbow flexion 2D / 3D lift | trunk tilt 2D / 3D lift |

@@ -118,6 +118,10 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
 - 2026-11-30 (cloud, eighth turn): profile README (yasumorishima/yasumorishima PR #24, merge f7ccc27): section 5
   one-line "(in progress)" entry replaced by the result, the GIF (raw URL checked: 200, 2,562,189 B) and a Method
   details block; no link removed, markers unchanged (checked by diff).
+- 2026-11-30 (cloud, eighth turn): owner objected to showing the athlete's video image in the GIF. GIF redrawn
+  with skeleton lines only (`tools/make_gif.py`: each camera's 2D skeleton + Theia joints projected into it with the
+  inverse frozen similarity; 263 KB; frames 861 and 975 looked at). Same path, so the profile README shows the new
+  one after merge. Rule from now on: no video pixels of the athlete in anything published (README, profile, GIFs).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -140,6 +144,7 @@ A3D) and measures are in `PLAN.md`.
    versions + weight sha256). Changes after it go to `AMENDMENTS.md` with the reason; report both results.
 3. **Gates must be able to fail**: verify each new gate with a planted defect (see `tools/mutate_measures.sh`).
 4. **Look at images before handing anything over** (`tools/overlay.py`); give numbers with every figure.
+   Published figures (README, profile, GIFs) show skeleton lines only, never video pixels of the athlete (owner, 2026-11-30).
 5. Licence: data CC BY-NC-SA 4.0 + **no use at all by employees/contractors of professional sports
    organizations**. Never commit videos, the C3D or model weights (weights come from research-only datasets).
    Numbers and figures derived from the data are CC BY-NC-SA 4.0; code MIT. Never name the club whose job
