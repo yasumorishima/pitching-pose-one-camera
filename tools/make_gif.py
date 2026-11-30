@@ -2,7 +2,7 @@
 For cameras 18, 19, 16: the camera's own 2D keypoints (green, throwing arm red) and Theia's 3D joint centres
 projected into that camera (grey), with knee / elbow flexion from that camera (A2D) next to Theia (R1, offset +1),
 frames 840-1000. Theia is put into the camera with the frozen R2->R1 similarity (inverse) and the OBP calibration.
-usage: python tools/make_gif.py [--out results/score/one_camera.gif]"""
+usage: python tools/make_gif.py [--out results/score/one_camera_skeleton.gif]"""
 import argparse
 import sys
 from pathlib import Path
@@ -26,7 +26,7 @@ S_TILE = 260
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/score/one_camera.gif")
+    ap.add_argument("--out", default="results/score/one_camera_skeleton.gif")
     a = ap.parse_args()
     P = rig.load()
     R = theia_ref.load("work/theia.c3d")

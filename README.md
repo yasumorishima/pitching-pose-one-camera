@@ -6,7 +6,7 @@ Status: **scored once** (2026-11-30) after every setting was frozen in commit `3
 ([`PLAN.md`](PLAN.md), "Freeze declaration"). Full tables: [`results/score/README.md`](results/score/README.md).
 One throw by one athlete — a case study, not a rule for every pitcher or every camera.
 
-![three single cameras vs Theia3D](results/score/one_camera.gif)
+![three single cameras vs Theia3D](results/score/one_camera_skeleton.gif)
 
 *Skeleton lines only (no video image of the athlete). Green: the 2D skeleton one camera sees (red = throwing
 arm); grey: Theia3D's joints projected into that camera. Numbers: knee and elbow flexion from that camera alone vs

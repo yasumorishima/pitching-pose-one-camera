@@ -113,7 +113,7 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   timeseries_18_19_16.png, looked at).
 - 2026-11-30 (cloud, eighth turn): task 7. README rewritten with the frozen results (table of 6 scored cameras
   checked number by number against `results/score/score.json`) and a GIF (`tools/make_gif.py` →
-  `results/score/one_camera.gif`, 2.6 MB, 41 frames 840–1000, cams 18/19/16 with 2D skeleton and knee/elbow vs
+  `results/score/one_camera_skeleton.gif`, 2.6 MB, 41 frames 840–1000, cams 18/19/16 with 2D skeleton and knee/elbow vs
   Theia; frames 861 and 976 looked at). Arm bone-length CV across all cameras 0.07–0.30 (README says "up to 30 %").
 - 2026-11-30 (cloud, eighth turn): profile README (yasumorishima/yasumorishima PR #24, merge f7ccc27): section 5
   one-line "(in progress)" entry replaced by the result, the GIF (raw URL checked: 200, 2,562,189 B) and a Method
