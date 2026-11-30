@@ -1,26 +1,55 @@
 # pitching-pose-one-camera
 
-**How much of a pitch's mechanics can one camera measure, and from which angle should you film?**
+**How much of a pitch's mechanics can one camera measure, and from which angle?**
 
-Status: **in progress — no results yet.** The plan is in [`PLAN.md`](PLAN.md). Nothing has been compared
-with the reference; numbers will appear here only after the pipeline is frozen and scored once.
+Status: **scored once** (2026-11-30) after every setting was frozen in commit `38a7e73`
+([`PLAN.md`](PLAN.md), "Freeze declaration"). Full tables: [`results/score/README.md`](results/score/README.md).
+One throw by one athlete — a case study, not a rule for every pitcher or every camera.
 
-| Step | State |
+![three single cameras vs Theia3D](results/score/one_camera.gif)
+
+*Knee and elbow flexion measured from each camera alone (2D image angle) next to the Theia3D value, video frames
+840–1000 of one 62.7 mph throw (foot contact 861, release 975). Data: OpenBiomechanics / Driveline Baseball,
+CC BY-NC-SA 4.0.*
+
+## Results (RMSE over video frames 800–1099, against Theia3D)
+| camera (position relative to the throw) | knee flexion 2D / 3D lift | elbow flexion 2D / 3D lift | trunk tilt 2D / 3D lift |
+|---|---|---|---|
+| 18 (front-right, −70°) | **4.2° / 2.6°** | 39° / 41° | 20° / 17° |
+| 22 (right side, −107°) | 13.5° / 5.2° | 36° / 25° | 37° / 12° |
+| 20 (behind, arm side, +133°) | 14.8° / 10.9° | 35° / 27° | 49° / 13° |
+| 15 (behind-right, −146°) | 19.6° / 13.4° | 18° / 25° | 53° / 30° |
+| 19 (front, arm side, +29°) | 27.5° / 11.8° | 14° / 35° | 58° / 23° |
+| 16 (behind, −177°) | 27.9° / 18.9° | 31° / 32° | 60° / 29° |
+
+- **The knee depends on the angle**: 2.6–4.2° from camera 18, 19–28° from directly behind (camera 16).
+- **The elbow was not measurable from any single camera** here (14–41°), including with the 3D lift.
+- The two references agree with each other: our 8-camera triangulation vs Theia3D 2.0 cm median joint distance,
+  2–5° on these angles. Errors against Theia and against the other 7 cameras are almost the same, so the error is
+  the single view, not the reference.
+- The 3D lift (MotionBERT-Lite) failed its bone-length check on every camera (arm bone length varies by up to
+  30 % over the throw, limit 10 %); its numbers are reported with that flag.
+- Reading notes: the 2D trunk tilt is an unsigned image angle; the 3D lift takes image vertical as "up", like a
+  single uncalibrated camera has to. Cameras 17 and 21 were used for development and are listed separately in the
+  full tables.
+
+## How it was done
+| Step | What |
 |---|---|
-| 1. Download the eight videos and the Theia3D file, record sha256, check frame counts | done: 8 videos x 1,406 frames, 1280x720, 360 fps; Theia3D 19 segments x 1,406 frames at 360 Hz ([`inputs/`](inputs/)) |
-| 2. 2D keypoints on every camera, frames 700-1199 (rtmlib, YOLOX-m + RTMPose-m) | done ([`results/kp2d/`](results/kp2d/)): a person found in all 500 frames on all 8 cameras; camera 19 also sees a second person (seated in the background) in every frame and the rule picked the pitcher (checked by eye at frames 700 and 950) |
-| Open checks before step 3 | the burned-in frame counter reads one more than the decoder index (951 at index 950); cameras 17 and 19 look out of step at index 950 by eye, to be measured by triangulation reprojection; the throwing arm is decided by the fastest wrist, not assumed |
-| Measure formulas | written with known-answer tests: a synthetic skeleton under random rotation and scale gives the set angles; 10 planted formula errors are all caught |
-| 3. Theia3D joint centres and events; 7-camera triangulation; single-camera 3D lift | next |
-| 4. Freeze every setting, then score six cameras once | after 3 |
+| Inputs | 8 synchronized videos (360 fps, 1280×720) + Theia3D C3D of one throw; sha256 checked ([`inputs/`](inputs/)) |
+| 2D keypoints | rtmlib (YOLOX-m + RTMPose-m), frames 700–1199 on every camera ([`results/kp2d/`](results/kp2d/)) |
+| Checks | cameras in sync within 0.7 frame; throwing arm = left (fastest wrist, all 8 cameras agree); release = frame 975, where the ball leaves the hand on video (OBP's 950 kept as a sensitivity row) |
+| References | R1 = Theia3D joint centres (+Z up checked); R2₋c = RANSAC triangulation from the other 7 cameras |
+| Single camera | A2D = angles in the image; A3D = MotionBERT-Lite lift of the same keypoints |
+| Freeze | every number pinned in one commit before any comparison, then scored once |
+| Gates | each check verified with planted defects (`tools/mutate_*.sh`) |
 
 ## Idea in one paragraph
 Driveline's OpenBiomechanics Computer Vision project filmed one throw with eight synchronized 360 fps
 cameras and processed it with Theia3D. OpenBiomechanics already reports the eight-camera case. This repo
 asks the question a coach or a team with **one** camera has: measure stride, knee and elbow flexion,
 trunk tilt, arm slot (and, with a 3D lift, hip–shoulder separation and a layback proxy) from each camera
-alone, and compare with the 3D reference. Six cameras are scored; two cameras and two other throws are
-used only for development.
+alone, and compare with the 3D reference. Six cameras are scored; two cameras were used only for development.
 
 ## Limits (read before using any number)
 - One throw (62.7 mph) by one athlete on one rig. A case study, not population estimates.
