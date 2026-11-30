@@ -1,0 +1,34 @@
+{
+ "frames": 1406,
+ "units": "m, Theia lab frame",
+ "up_axis_share": {
+  "+X": 0.1316,
+  "-X": 0.0,
+  "+Y": 0.0,
+  "-Y": 0.0775,
+  "+Z": 1.0,
+  "-Z": 0.0
+ },
+ "up": "+Z",
+ "lead_foot": "right",
+ "ankle_horizontal_path_m_700_to_release": {
+  "left": 0.919,
+  "right": 1.097
+ },
+ "release_video_index": 975,
+ "foot_contact": {
+  "offset_+1": {
+   "release_c3d_index": 976,
+   "foot_contact_c3d_index": 862,
+   "foot_contact_video_index": 861,
+   "leg_lift_peak_video_index": 609
+  },
+  "offset_+0": {
+   "release_c3d_index": 975,
+   "foot_contact_c3d_index": 862,
+   "foot_contact_video_index": 862,
+   "leg_lift_peak_video_index": 610
+  }
+ },
+ "foot_contact_rule": "measures.foot_contact(lead ankle height mm, release), tol 20 mm, whole C3D"
+}

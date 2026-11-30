@@ -58,8 +58,12 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
   fingers is visible, judged by eye on the dev cameras 17 and 21 only → **index 975** (both cameras: ball at the
   fingertips at 974, gap at 975; `results/task1/release_17_21_970_978.jpg`). OBP's 950 (contributor,
   `release_keypoints.csv`, window 935–964) shows the ball still in the hand in every camera looked at (17, 19, 21);
-  event values at 950 are reported as a sensitivity row, next to the declared ±2 frames. Foot contact from Theia foot-segment
-  height/velocity with thresholds frozen on the development throws' detected ankles.
+  event values at 950 are reported as a sensitivity row, next to the declared ±2 frames.
+- Foot contact (computed 2026-11-30, `src/theia_ref.py`): `measures.foot_contact` on Theia's lead (right) ankle
+  height, tol 20 mm, over the whole C3D → **video 861** at offset +1 (862 at 0); the toes give 859. Planned wording
+  was: foot contact from Theia foot-segment
+  height/velocity with thresholds frozen on the development throws' detected ankles (those throws are not
+  downloaded, so the 20 mm tolerance already declared in `measures.py` was used, height only).
 - Frame index (decided 2026-11-30): every frame number in this project and in both OBP offsets is the 0-based
   decoder index. Evidence: OBP `4d_reconstruction/obp4d/dataset.py` extracts with ffmpeg `select=between(n,…)`
   and `-start_number <first>` (file number = ffmpeg's 0-based `n`); `splat/obp_splat/dataset.py` seeks with
