@@ -1,0 +1,53 @@
+{
+ "note": "camera centres in Theia's lab frame via the frozen R2->R1 similarity; azimuth 0 = straight ahead of the pitcher along the throw direction (rear->lead ankle at foot contact), +90 = to the pitcher's left (up x d); relative to the pelvis at foot contact",
+ "cameras": {
+  "15": {
+   "azimuth_deg_from_throw_dir": -146.3,
+   "elevation_deg": 21.0,
+   "distance_m": 5.31,
+   "height_m": 2.78
+  },
+  "16": {
+   "azimuth_deg_from_throw_dir": -176.9,
+   "elevation_deg": 24.1,
+   "distance_m": 4.08,
+   "height_m": 2.54
+  },
+  "17": {
+   "azimuth_deg_from_throw_dir": 115.0,
+   "elevation_deg": 21.4,
+   "distance_m": 5.02,
+   "height_m": 2.71
+  },
+  "18": {
+   "azimuth_deg_from_throw_dir": -69.8,
+   "elevation_deg": 23.5,
+   "distance_m": 5.44,
+   "height_m": 3.05
+  },
+  "19": {
+   "azimuth_deg_from_throw_dir": 29.0,
+   "elevation_deg": 23.7,
+   "distance_m": 5.32,
+   "height_m": 3.01
+  },
+  "20": {
+   "azimuth_deg_from_throw_dir": 132.8,
+   "elevation_deg": 23.0,
+   "distance_m": 4.16,
+   "height_m": 2.5
+  },
+  "21": {
+   "azimuth_deg_from_throw_dir": 68.0,
+   "elevation_deg": 31.5,
+   "distance_m": 4.31,
+   "height_m": 3.13
+  },
+  "22": {
+   "azimuth_deg_from_throw_dir": -107.3,
+   "elevation_deg": 28.0,
+   "distance_m": 4.52,
+   "height_m": 3.0
+  }
+ }
+}

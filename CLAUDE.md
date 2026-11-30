@@ -104,6 +104,13 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   declaration", empty `AMENDMENTS.md`. 6 new tests (54 pass); `tools/mutate_score.sh` 8/8 caught (3 survived at first:
   reflection fix, similarity scale, ±2 window; tests strengthened). Dry run on dev cams 17/21 only (no reference
   read): A2D/A3D values in range, e.g. cam17 A2D arm slot at release −44.8° (hand low at release).
+- 2026-11-30 (cloud, seventh turn, after the freeze): FREEZE commit 38a7e73 merged (PR #10, merge commit 656f888).
+  `python src/score.py` run **once** (5 s, cloud; `git diff 38a7e73 -- src/` empty). Gate R2 vs R1 2.0 cm (pass).
+  Floor R2 vs R1: 2–5° on knee, elbow, trunk, arm slot; separation 5.3°, layback proxy 10.0° (n 159).
+  Best single view camera 18 (−70°, pitcher's right/front): A2D knee 4.2°, A3D knee 2.6°, A3D trunk 16.8°; elbow
+  is poor from every view (A2D 14–39°, A3D 25–41°). A3D gate (e) failed on all 8 cameras. Vs R1 ≈ vs R2₋c, so
+  the error is the single view. `results/score/` (README.md tables, score.json, camera_geometry.json,
+  timeseries_18_19_16.png, looked at).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -140,7 +147,8 @@ A3D) and measures are in `PLAN.md`.
 4. (Done 2026-11-30.) R1 = `src/theia_ref.py` (+Z up confirmed; lead foot right; foot contact video 861,
    release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
 5. (Done 2026-11-30.) Lifter MotionBERT-Lite; gate (e) failed on the arms; owner chose (i): report with the flag.
-6. **Freeze** (commit "FREEZE", 2026-11-30), then score once with `python src/score.py` (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
+6. (Done 2026-11-30.) Freeze 38a7e73, scored once: `results/score/README.md`. Do not re-run for a new number;
+   any change goes to AMENDMENTS.md (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
    is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses
