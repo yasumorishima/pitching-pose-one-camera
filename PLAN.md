@@ -75,7 +75,10 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
 
 ## Models (code licences checked: rtmlib, mmpose, MotionBERT, ViTPose, MediaPipe Apache-2.0; VideoPose3D
 CC BY-NC; Ultralytics AGPL → not used)
-- 2D: rtmlib + RTMPose-m (ONNX, CPU). 3D: MotionBERT-Lite (input resampled 360→50 fps, frozen) or RTMW3D-L.
+- 2D: rtmlib + RTMPose-m (ONNX, CPU). 3D (chosen 2026-11-30): MotionBERT-Lite in-the-wild checkpoint
+  `FT_MB_lite_MB_ft_h36m_global_lite`, HF revision 370a919, sha256 9811155…148f; every 7th frame (51.4 fps) of
+  700–1199; details and gate (e) result in `src/lift3d.py` and CLAUDE.md. RTMW3D-L not chosen (image-based, not a
+  lifter of the same keypoints).
 - Weights are trained on research-only datasets (e.g. Human3.6M, AIC, Halpe): downloaded at run time, never
   committed, URL + sha256 recorded, README says "research-use weights".
 
