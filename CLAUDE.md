@@ -115,6 +115,13 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   checked number by number against `results/score/score.json`) and a GIF (`tools/make_gif.py` →
   `results/score/one_camera.gif`, 2.6 MB, 41 frames 840–1000, cams 18/19/16 with 2D skeleton and knee/elbow vs
   Theia; frames 861 and 976 looked at). Arm bone-length CV across all cameras 0.07–0.30 (README says "up to 30 %").
+- 2026-11-30 (cloud, eighth turn): profile README (yasumorishima/yasumorishima PR #24, merge f7ccc27): section 5
+  one-line "(in progress)" entry replaced by the result, the GIF (raw URL checked: 200, 2,562,189 B) and a Method
+  details block; no link removed, markers unchanged (checked by diff).
+- 2026-11-30 (cloud, eighth turn): owner objected to showing the athlete's video image in the GIF. GIF redrawn
+  with skeleton lines only (`tools/make_gif.py`: each camera's 2D skeleton + Theia joints projected into it with the
+  inverse frozen similarity; 263 KB; frames 861 and 975 looked at). Same path, so the profile README shows the new
+  one after merge. Rule from now on: no video pixels of the athlete in anything published (README, profile, GIFs).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -137,6 +144,7 @@ A3D) and measures are in `PLAN.md`.
    versions + weight sha256). Changes after it go to `AMENDMENTS.md` with the reason; report both results.
 3. **Gates must be able to fail**: verify each new gate with a planted defect (see `tools/mutate_measures.sh`).
 4. **Look at images before handing anything over** (`tools/overlay.py`); give numbers with every figure.
+   Published figures (README, profile, GIFs) show skeleton lines only, never video pixels of the athlete (owner, 2026-11-30).
 5. Licence: data CC BY-NC-SA 4.0 + **no use at all by employees/contractors of professional sports
    organizations**. Never commit videos, the C3D or model weights (weights come from research-only datasets).
    Numbers and figures derived from the data are CC BY-NC-SA 4.0; code MIT. Never name the club whose job
@@ -153,7 +161,7 @@ A3D) and measures are in `PLAN.md`.
 5. (Done 2026-11-30.) Lifter MotionBERT-Lite; gate (e) failed on the arms; owner chose (i): report with the flag.
 6. (Done 2026-11-30.) Freeze 38a7e73, scored once: `results/score/README.md`. Do not re-run for a new number;
    any change goes to AMENDMENTS.md (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
-7. (README + GIF done 2026-11-30.) Profile README line: owner asked on 2026-11-30 to add it (see log).
+7. (Done 2026-11-30.) README + GIF; profile README entry (PR #24 there).
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
    is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses
    (geometry only), say which of the 8 cameras is closest to a broadcast view (catcher-side three-quarter,
