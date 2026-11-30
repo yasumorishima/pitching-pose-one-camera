@@ -1,0 +1,88 @@
+{
+ "frame": 950,
+ "triangulated_from": [
+  15,
+  16,
+  18,
+  20,
+  21,
+  22
+ ],
+ "joints": {
+  "left_shoulder": {
+   "median_residual_px_other_cams": 9.8,
+   "cam17": {
+    "reprojected": [
+     678.3,
+     296.7
+    ],
+    "detected": [
+     679.8,
+     291.8
+    ],
+    "error_px": 5.1
+   },
+   "cam19": {
+    "reprojected": [
+     826.8,
+     254.6
+    ],
+    "detected": [
+     830.9,
+     262.7
+    ],
+    "error_px": 9.0
+   }
+  },
+  "left_elbow": {
+   "median_residual_px_other_cams": 6.2,
+   "cam17": {
+    "reprojected": [
+     685.5,
+     384.2
+    ],
+    "detected": [
+     678.9,
+     342.8
+    ],
+    "error_px": 41.9
+   },
+   "cam19": {
+    "reprojected": [
+     865.6,
+     317.0
+    ],
+    "detected": [
+     873.2,
+     325.2
+    ],
+    "error_px": 11.2
+   }
+  },
+  "left_wrist": {
+   "median_residual_px_other_cams": 6.3,
+   "cam17": {
+    "reprojected": [
+     696.8,
+     408.2
+    ],
+    "detected": [
+     681.7,
+     387.4
+    ],
+    "error_px": 25.7
+   },
+   "cam19": {
+    "reprojected": [
+     939.2,
+     294.7
+    ],
+    "detected": [
+     943.1,
+     303.1
+    ],
+    "error_px": 9.3
+   }
+  }
+ }
+}

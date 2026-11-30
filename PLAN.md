@@ -53,7 +53,8 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
 - Primary metric: **RMSE over the whole time series (video frames 800–1099)** per measure; event values secondary.
 
 ## Events and timing
-- Release = video frame 950 (OBP contributor, `release_keypoints.csv`). Foot contact from Theia foot-segment
+- Release = video frame 950 (OBP contributor, `release_keypoints.csv`). **Open (2026-11-30):** the videos show
+  the ball leaving the hand at index ~975 (cam17), outside OBP's 935–964 keypoint window; to be decided before the freeze. Foot contact from Theia foot-segment
   height/velocity with thresholds frozen on the development throws' detected ankles.
 - Frame index (decided 2026-11-30): every frame number in this project and in both OBP offsets is the 0-based
   decoder index. Evidence: OBP `4d_reconstruction/obp4d/dataset.py` extracts with ffmpeg `select=between(n,…)`
