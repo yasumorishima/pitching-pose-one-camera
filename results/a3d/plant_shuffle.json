@@ -1,0 +1,47 @@
+{
+ "model": "MotionBERT-Lite FT_MB_lite_MB_ft_h36m_global_lite",
+ "hf_revision": "370a9196aa3c89198b134c82476143b01c0fb32c",
+ "weights_sha256": "9811155371db4ca5d20f31a36a232d41012e12e1333882888a564d741861148f",
+ "window": [
+  700,
+  1199
+ ],
+ "stride": 7,
+ "input_fps": 51.43,
+ "bone_cv_max": 0.1,
+ "plant": "shuffle",
+ "cameras": {
+  "17": {
+   "lifted_frames": 72,
+   "first": 700,
+   "last": 1197,
+   "bone_cv": {
+    "upper_arm_left": 0.2422,
+    "forearm_left": 0.4732,
+    "upper_arm_right": 0.1033,
+    "forearm_right": 0.1963,
+    "thigh_left": 0.047,
+    "shank_left": 0.1375,
+    "thigh_right": 0.0557,
+    "shank_right": 0.0412
+   },
+   "gate_e_pass": false
+  },
+  "21": {
+   "lifted_frames": 72,
+   "first": 700,
+   "last": 1197,
+   "bone_cv": {
+    "upper_arm_left": 0.3086,
+    "forearm_left": 0.4863,
+    "upper_arm_right": 0.2383,
+    "forearm_right": 0.3011,
+    "thigh_left": 0.083,
+    "shank_left": 0.0795,
+    "thigh_right": 0.0686,
+    "shank_right": 0.1103
+   },
+   "gate_e_pass": false
+  }
+ }
+}

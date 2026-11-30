@@ -83,6 +83,22 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   failed at `apt-get install megatools` (security.ubuntu.com connection failed), so download/check/commit were
   skipped. Not re-run: `rerun-failed-jobs` returns 403 from cloud. The previous run (after PR #6) passed in full.
   Candidate fix (owner's call): `continue-on-error: true` on that step.
+- 2026-11-30 (cloud, sixth turn): task 5, A3D lifter. Licences from primary sources: MotionBERT code Apache-2.0
+  (GitHub LICENSE and huggingface.co/walterzhu/MotionBERT LICENSE); RTMW3D in mmpose (Apache-2.0) is image-based,
+  so it would not lift the same keypoints as A2D → **MotionBERT-Lite**, checkpoint
+  `FT_MB_lite_MB_ft_h36m_global_lite` (the one its docs/inference.md names), HF revision 370a919, weights
+  64,099,897 B sha256 9811155…148f (trained on Human3.6M → research-use, in `work/` only). COCO→H36M as MMPose
+  (`mmpose/apis/inference_3d.py`, commit 759b39c). `src/lift3d.py`: every 7th frame of 700–1199 (72 frames,
+  51.4 fps), whole-clip box normalisation, flip averaging, as `infer_wild.py`. Dev cameras 17 and 21 only.
+  **Gate (e) failed** at the declared 0.10 (`results/a3d/summary.json`): legs 0.04–0.12, arms 0.13–0.25 (cam17
+  left upper arm 0.21, forearm 0.22; cam21 0.16, 0.25). The lifted arm length follows the 2D length
+  (correlation 0.63–0.76; 2D CV 0.25–0.39 → 3D 0.16–0.25): depth is partly recovered, foreshortening leaks.
+  Frames-shuffled plant: 0.04–0.49, so the gate separates real from planted only on the arms. Figure
+  `results/a3d/lifted_cam17_21.jpg` (image overlay + side view, 861/910/952/973/994): human-shaped, red left arm on
+  the ball arm; no mapping bug seen. Threshold and model not changed; owner decides (Next task 5).
+  3 new tests (48 pass), `tools/mutate_lift3d.sh` 4/4 caught. Lesson: an in-place sed mutation that keeps the
+  file size, restored within the same second, leaves a stale `__pycache__` .pyc that Python keeps loading (a test
+  failed on correct code); plant defects only in a temp copy (the `tools/mutate_*.sh` scripts do).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -118,8 +134,12 @@ A3D) and measures are in `PLAN.md`.
    scoring: gate R2 vs R1 median joint residual ≤ 5 cm after similarity fit (R2 is in the camera-19 frame, m).
 4. (Done 2026-11-30.) R1 = `src/theia_ref.py` (+Z up confirmed; lead foot right; foot contact video 861,
    release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
-5. **A3D lifter**: choose (MotionBERT-Lite or RTMW3D-L; check code + weight licences from primary sources;
-   360 → ~50 fps input, frozen).
+5. **A3D lifter: chosen (MotionBERT-Lite, `src/lift3d.py`), but gate (e) failed** (arm bone-length CV 0.13–0.25 >
+   0.10 on dev cams 17/21). Owner decides before the freeze: (i) keep model and threshold, report A3D with
+   "gate (e) failed" next to every A3D number (angles use bone directions, not lengths); (ii) declare a bone-length
+   normalisation (each bone rescaled to its median length along its own direction) and keep the gate on the raw
+   output; (iii) try the full MotionBERT checkpoint (forking on dev cams; would need a new declaration). Do not
+   change the threshold to pass.
 6. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
@@ -134,7 +154,10 @@ A3D) and measures are in `PLAN.md`.
 - No video needed (runs in "Default" too, measured 2026-11-30): `python src/sync_check.py [--plant 21:3]` (fetches
   the OBP calibration from raw.githubusercontent.com into `work/calibration`), `python src/throwing_arm.py`, `python src/reference3d.py [--plant 21:40]`
   (~7 min for 9 sets, cloud), `bash tools/mutate_reference.sh`, `python src/theia_ref.py` (needs
-  `work/theia.c3d`), `bash tools/mutate_theia_ref.sh`.
+  `work/theia.c3d`), `bash tools/mutate_theia_ref.sh`,
+  `python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu timm` then
+  `python src/lift3d.py --cameras 17,21 [--plant shuffle]` (5 s, cloud; fetches weights from huggingface.co),
+  `bash tools/mutate_lift3d.sh`.
 - On GitHub Actions: `inputs.yml` and `detect2d.yml` run on push to `main` of their own files; results are
   committed back by the bot (pull before pushing).
 - Not available: the OBP-CV MEGA backup listing (`megatools ls` asks for a login), so other Theia-scored
