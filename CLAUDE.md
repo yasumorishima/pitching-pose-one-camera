@@ -53,6 +53,10 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   a gap at 975; cam19 and cam21: separated by 976; `results/task1/ball_hand_960_984.jpg`), with the hand near
   ankle height in the images. OBP's `release_keypoints.csv` (commit 331af0d) covers video frames 935–964 (only its frame
   column was used). Release = 950 is therefore not adopted silently: see Next task 2.
+- 2026-11-30 (cloud, third turn): owner chose option (ii) for the release frame. Looked at cameras 17 and 21 one
+  frame at a time over 970–978 (`results/task1/release_17_21_970_978.jpg`): ball at the fingertips at 974, gap at
+  975 in both → release = **975** declared in `PLAN.md`; 950 kept as a sensitivity row. No code constant held 950
+  (comment in `throwing_arm.py` updated; the one in `detect2d.py` still says 950 and is left alone, because editing that file re-runs `detect2d.yml` on push to main); the throwing-arm window 900–999 still contains 975.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -83,18 +87,14 @@ A3D) and measures are in `PLAN.md`.
 
 ## Next tasks (in order)
 1. (Done 2026-11-30, see Progress log.) Detector's left = ball hand; cam17/19 height difference = viewpoint.
-2. **Release frame (owner decides, before the freeze).** The video shows the ball leaving the hand at index ~975,
-   not 950 (`results/task1/ball_hand_960_984.jpg`, `cam19_966_1080.jpg`). Options: (i) keep 950 as OBP states and
-   report the discrepancy; (ii) declare release = first index with a visible gap between ball and fingers, judged
-   on dev cameras 17 and 21 only (cam17: 975), and report 950 as sensitivity. Also check the event window
-   (`detect2d.py` 700–1199, scoring window 800–1099 in `PLAN.md`) still contains it — it does for 975.
+2. (Done 2026-11-30.) Release = index 975 (owner chose option (ii); `PLAN.md`, Events and timing).
 3. **R2 / R2₋c**: RANSAC-DLT over the cameras with `computer_vision/calibration/results/intrinsics_summary.csv`
    (rows `optitrack_15..22`, zero distortion) and `optitrack_rig_provisional.json` (`camera_poses`, camera-19
    frame, X_i = R_i19 X_19 + t_i19, millimetres). Gate: R2 vs R1 median joint residual ≤ 5 cm — this compares
    with R1, so run it only as part of the frozen scoring.
 4. **R1**: Theia joint centres from `data["rotations"]` (ezc3d, 4×4×19×T, mm): shoulder `*_uarm`, elbow
    `*_larm`, wrist `*_hand`, hip `*_thigh`, knee `*_shank`, ankle `*_foot`. Check +Z is up from the data
-   (without reading any measure). Events: release = see task 2 (OBP says 950, video shows ~975);
+   (without reading any measure). Events: release = video index 975 (950 as a sensitivity row);
    foot contact = `measures.foot_contact` on the lead foot height.
 5. **A3D lifter**: choose (MotionBERT-Lite or RTMW3D-L; check code + weight licences from primary sources;
    360 → ~50 fps input, frozen).
