@@ -41,6 +41,18 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   First DLT version over-weighted reference camera 19 (its residual came out 0.0 px); fixed, with a test.
   9 new tests (38 pass in total); planted defects in triangulation, lag sign and the arm filter each fail a test.
   The videos could not be downloaded here: "Default" blocks drive.google.com (proxy 403).
+- 2026-11-30 (cloud, second session; Google Drive reachable): task 1 looked at. `src/fetch.py` again (8 videos + C3D,
+  22 s, sha256 equal to the manifest). Overlays of cameras 17, 19, 21 at index 940/950/960
+  (`results/task1/overlay_17_19_21_940_950_960.jpg`). (a) The ball is in the detector's **left** (red) hand in
+  all three views → the arm decision (left) stands. (b) The left wrist triangulated at index 950 from the other
+  six cameras (15, 16, 18, 20, 21, 22; median residual 6.3 px) reprojects to 25.7 px from the cam17 detection
+  (on the ball, near knee height in that image) and 9.3 px from the cam19 one (shoulder height in that image):
+  one 3D point, so the height difference is viewpoint (`tools/view_check.py`, `results/task1/view_check_950.json`).
+  Cam17's left elbow is 41.9 px off (forearm foreshortened from that view). **New finding: the ball is still in
+  the hand at 950 and 960 in all three views**; it leaves the hand at index ~975 (cam17: at the fingertips 974,
+  a gap at 975; cam19 and cam21: separated by 976; `results/task1/ball_hand_960_984.jpg`), with the hand near
+  ankle height in the images. OBP's `release_keypoints.csv` (commit 331af0d) covers video frames 935–964 (only its frame
+  column was used). Release = 950 is therefore not adopted silently: see Next task 2.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -70,24 +82,25 @@ A3D) and measures are in `PLAN.md`.
 6. One throw, one athlete: never write population claims or "phone" claims.
 
 ## Next tasks (in order)
-1. **Look at the task-1 results** (needs the videos → run in 「クラウド許可1」, not "Default"):
-   `python tools/overlay.py 17 940,950,960` and the same for 19 and 21. (a) Is the detector's "left" wrist the
-   ball hand at release (red dots = left)? If its labels are swapped, the arm decision is wrong. (b) Cameras 17
-   and 19 at index 950: sync check says < 0.2 frame apart, so explain the ball-height difference by viewpoint
-   or find what is wrong. Write the answer here. (Index, sync and arm themselves were done 2026-11-30.)
-2. **R2 / R2₋c**: RANSAC-DLT over the cameras with `computer_vision/calibration/results/intrinsics_summary.csv`
+1. (Done 2026-11-30, see Progress log.) Detector's left = ball hand; cam17/19 height difference = viewpoint.
+2. **Release frame (owner decides, before the freeze).** The video shows the ball leaving the hand at index ~975,
+   not 950 (`results/task1/ball_hand_960_984.jpg`, `cam19_966_1080.jpg`). Options: (i) keep 950 as OBP states and
+   report the discrepancy; (ii) declare release = first index with a visible gap between ball and fingers, judged
+   on dev cameras 17 and 21 only (cam17: 975), and report 950 as sensitivity. Also check the event window
+   (`detect2d.py` 700–1199, scoring window 800–1099 in `PLAN.md`) still contains it — it does for 975.
+3. **R2 / R2₋c**: RANSAC-DLT over the cameras with `computer_vision/calibration/results/intrinsics_summary.csv`
    (rows `optitrack_15..22`, zero distortion) and `optitrack_rig_provisional.json` (`camera_poses`, camera-19
    frame, X_i = R_i19 X_19 + t_i19, millimetres). Gate: R2 vs R1 median joint residual ≤ 5 cm — this compares
    with R1, so run it only as part of the frozen scoring.
-3. **R1**: Theia joint centres from `data["rotations"]` (ezc3d, 4×4×19×T, mm): shoulder `*_uarm`, elbow
+4. **R1**: Theia joint centres from `data["rotations"]` (ezc3d, 4×4×19×T, mm): shoulder `*_uarm`, elbow
    `*_larm`, wrist `*_hand`, hip `*_thigh`, knee `*_shank`, ankle `*_foot`. Check +Z is up from the data
-   (without reading any measure). Events: release = video index 950 (OBP contributor's statement only);
+   (without reading any measure). Events: release = see task 2 (OBP says 950, video shows ~975);
    foot contact = `measures.foot_contact` on the lead foot height.
-4. **A3D lifter**: choose (MotionBERT-Lite or RTMW3D-L; check code + weight licences from primary sources;
+5. **A3D lifter**: choose (MotionBERT-Lite or RTMW3D-L; check code + weight licences from primary sources;
    360 → ~50 fps input, frozen).
-5. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
-6. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
-7. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
+6. **Freeze**, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
+7. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
+8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
    is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses
    (geometry only), say which of the 8 cameras is closest to a broadcast view (catcher-side three-quarter,
    centre-field) and report elbow measures around release for it. Still one throw: no population claims.
