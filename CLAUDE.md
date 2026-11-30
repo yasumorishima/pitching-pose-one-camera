@@ -29,6 +29,18 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   pitching footage (one fixed catcher-side three-quarter view) reported that elbow motion around release could
   not be reproduced from that view — the failure this study expects for depth-heavy measures. Added task 7.
   x.com cannot be fetched from cloud (DNS fails): ask the owner for screenshots.
+- 2026-11-30 (cloud, environment "Default"): task 1, from `results/kp2d` only (no Theia value read).
+  Frame index = 0-based decoder index for us and for both OBP offsets (evidence in `PLAN.md`, Events and timing).
+  Sync (`src/sync_check.py`, `results/sync/`): leave-one-out 7-camera triangulation with the OBP provisional
+  calibration (`src/rig.py`, pinned OBP commit 331af0d, sha256-checked). Elbows + wrists, frames 900–999:
+  fractional lag of every camera −0.70 … +0.21 frame (cam17 +0.12, cam19 −0.13); all-camera median reprojection
+  2.9–5.1 px. Planted lags +3 (cam21), −2 (cam17), +1 (cam19), −1 (cam15) were found as +3.16, −1.88, +0.87,
+  −1.29. So no camera is a frame or more out of step; the cam17/19 difference seen by eye is not a lag.
+  Throwing arm (`src/throwing_arm.py`, `results/throwing_arm.json`): left wrist 95th-percentile image speed
+  3.0× (cam17) and 4.3× (cam21) the right → **left** (all 8 cameras agree), by the detector's labels.
+  First DLT version over-weighted reference camera 19 (its residual came out 0.0 px); fixed, with a test.
+  9 new tests (38 pass in total); planted defects in triangulation, lag sign and the arm filter each fail a test.
+  The videos could not be downloaded here: "Default" blocks drive.google.com (proxy 403).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -58,14 +70,11 @@ A3D) and measures are in `PLAN.md`.
 6. One throw, one athlete: never write population claims or "phone" claims.
 
 ## Next tasks (in order)
-1. **Open checks from step 2** (no reference needed):
-   - The burned-in counter reads decoder index + 1 (shows 951 at index 950). Decide and write down which
-     index the C3D offset (+1 in OBP `4d_reconstruction`, 0 in `splat`) refers to.
-   - Cameras 17 and 19 look out of step at index 950 by eye (ball at knee height vs shoulder height). Measure
-     sync with the 8-camera triangulation reprojection error per camera and per frame shift (R2 is our own
-     detector, not the reference, so this is allowed).
-   - Throwing arm: decide by the fastest wrist (plan gate c). Near index 935 the left hand is farthest from the
-     body in OBP `release_keypoints.csv` → possibly left-handed; do not assume.
+1. **Look at the task-1 results** (needs the videos → run in 「クラウド許可1」, not "Default"):
+   `python tools/overlay.py 17 940,950,960` and the same for 19 and 21. (a) Is the detector's "left" wrist the
+   ball hand at release (red dots = left)? If its labels are swapped, the arm decision is wrong. (b) Cameras 17
+   and 19 at index 950: sync check says < 0.2 frame apart, so explain the ball-height difference by viewpoint
+   or find what is wrong. Write the answer here. (Index, sync and arm themselves were done 2026-11-30.)
 2. **R2 / R2₋c**: RANSAC-DLT over the cameras with `computer_vision/calibration/results/intrinsics_summary.csv`
    (rows `optitrack_15..22`, zero distortion) and `optitrack_rig_provisional.json` (`camera_poses`, camera-19
    frame, X_i = R_i19 X_19 + t_i19, millimetres). Gate: R2 vs R1 median joint residual ≤ 5 cm — this compares
@@ -87,6 +96,8 @@ A3D) and measures are in `PLAN.md`.
 - In cloud: `pip install gdown==5.2.0 opencv-python-headless==4.10.0.84 ezc3d==1.7.2 rtmlib==0.0.16
   onnxruntime==1.20.1 numpy pytest`, then `python src/fetch.py` (videos into `work/`, sha256 must match the
   manifest; works in cloud, measured 2026-11-01), `python -m pytest -q tests`, `bash tools/mutate_measures.sh`, `python src/detect2d.py --cameras 17`.
+- No video needed (runs in "Default" too, measured 2026-11-30): `python src/sync_check.py [--plant 21:3]` (fetches
+  the OBP calibration from raw.githubusercontent.com into `work/calibration`), `python src/throwing_arm.py`.
 - On GitHub Actions: `inputs.yml` and `detect2d.yml` run on push to `main` of their own files; results are
   committed back by the bot (pull before pushing).
 - Not available: the OBP-CV MEGA backup listing (`megatools ls` asks for a login), so other Theia-scored
