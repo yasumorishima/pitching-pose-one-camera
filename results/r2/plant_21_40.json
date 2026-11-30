@@ -1,0 +1,40 @@
+{
+ "declared": {
+  "SCORE_MIN": 0.5,
+  "INLIER_PX": 15.0,
+  "MIN_INLIERS": 3,
+  "lags": 0
+ },
+ "frames": [
+  700,
+  1199
+ ],
+ "plant": "21:40",
+ "sets": {
+  "all": {
+   "cameras": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "points_defined_pct": 99.8,
+   "median_inlier_residual_px": 4.6,
+   "median_inlier_views": 6.0,
+   "inlier_pct_by_camera": {
+    "15": 86.3,
+    "16": 79.5,
+    "17": 85.2,
+    "18": 88.0,
+    "19": 82.1,
+    "20": 90.9,
+    "21": 5.2,
+    "22": 85.1
+   }
+  }
+ }
+}

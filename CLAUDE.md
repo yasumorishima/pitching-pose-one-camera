@@ -57,6 +57,16 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   frame at a time over 970–978 (`results/task1/release_17_21_970_978.jpg`): ball at the fingertips at 974, gap at
   975 in both → release = **975** declared in `PLAN.md`; 950 kept as a sensitivity row. No code constant held 950
   (comment in `throwing_arm.py` updated; the one in `detect2d.py` still says 950 and is left alone, because editing that file re-runs `detect2d.yml` on push to main); the throwing-arm window 900–999 still contains 975.
+- 2026-11-30 (cloud, fourth turn): task 3, R2 / R2₋c built from `results/kp2d` (no Theia value read; no single-view
+  measure compared). `src/reference3d.py`: per frame and joint, RANSAC over camera pairs + score-weighted DLT,
+  declared before any R1 comparison: score ≥ 0.5, inlier ≤ 15 px, ≥ 3 inlier views, lags 0. Frames 700–1199:
+  R2 (all 8) defines 99.8 % of joint-frames, median inlier residual 4.72 px, median 7 inlier views; the eight
+  R2₋c sets 99.2–99.8 %, 4.45–4.68 px (`results/r2/summary.json`, npz per set). Inlier rate by camera 69–91 %,
+  lowest cam21 (69.3 %): it looks down from above; its hips (57 / 45 %) and head points agree least, and it drops
+  to 62 % over 1050–1199 (cam17 94 %). Plant: cam21 x + 40 px → its inlier rate 5.2 % (`plant_21_40.json`).
+  5 new tests (43 pass); `tools/mutate_reference.sh` plants 4 defects (no RANSAC, inlier test flipped, no
+  minimum view count, no score filter), all caught. Looked at R2 reprojected into cams 17 and 21 at 900/950/975/
+  1050 (`results/r2/reproj_r2_cam17_21.jpg`): on the body; cam21's own detections scatter at 1050.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -88,10 +98,8 @@ A3D) and measures are in `PLAN.md`.
 ## Next tasks (in order)
 1. (Done 2026-11-30, see Progress log.) Detector's left = ball hand; cam17/19 height difference = viewpoint.
 2. (Done 2026-11-30.) Release = index 975 (owner chose option (ii); `PLAN.md`, Events and timing).
-3. **R2 / R2₋c**: RANSAC-DLT over the cameras with `computer_vision/calibration/results/intrinsics_summary.csv`
-   (rows `optitrack_15..22`, zero distortion) and `optitrack_rig_provisional.json` (`camera_poses`, camera-19
-   frame, X_i = R_i19 X_19 + t_i19, millimetres). Gate: R2 vs R1 median joint residual ≤ 5 cm — this compares
-   with R1, so run it only as part of the frozen scoring.
+3. (Built 2026-11-30.) R2 / R2₋c in `results/r2/` (`src/reference3d.py`). Still open, only inside the frozen
+   scoring: gate R2 vs R1 median joint residual ≤ 5 cm after similarity fit (R2 is in the camera-19 frame, m).
 4. **R1**: Theia joint centres from `data["rotations"]` (ezc3d, 4×4×19×T, mm): shoulder `*_uarm`, elbow
    `*_larm`, wrist `*_hand`, hip `*_thigh`, knee `*_shank`, ankle `*_foot`. Check +Z is up from the data
    (without reading any measure). Events: release = video index 975 (950 as a sensitivity row);
@@ -110,7 +118,8 @@ A3D) and measures are in `PLAN.md`.
   onnxruntime==1.20.1 numpy pytest`, then `python src/fetch.py` (videos into `work/`, sha256 must match the
   manifest; works in cloud, measured 2026-11-01), `python -m pytest -q tests`, `bash tools/mutate_measures.sh`, `python src/detect2d.py --cameras 17`.
 - No video needed (runs in "Default" too, measured 2026-11-30): `python src/sync_check.py [--plant 21:3]` (fetches
-  the OBP calibration from raw.githubusercontent.com into `work/calibration`), `python src/throwing_arm.py`.
+  the OBP calibration from raw.githubusercontent.com into `work/calibration`), `python src/throwing_arm.py`, `python src/reference3d.py [--plant 21:40]`
+  (~7 min for 9 sets, cloud), `bash tools/mutate_reference.sh`.
 - On GitHub Actions: `inputs.yml` and `detect2d.yml` run on push to `main` of their own files; results are
   committed back by the bot (pull before pushing).
 - Not available: the OBP-CV MEGA backup listing (`megatools ls` asks for a login), so other Theia-scored
