@@ -79,6 +79,10 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   foot-flat moment rather than first touch; kept as declared (toes 859 lies inside the ±2-frame sensitivity).
   Joint arrays are written to `work/r1_joints.npz` only (not committed). 2 new tests (45 pass);
   `tools/mutate_theia_ref.sh` 3/3 planted defects caught.
+- 2026-11-30 (GitHub Actions): `inputs.yml` after PR #7 (run 46422834568): tests passed; the informational MEGA step
+  failed at `apt-get install megatools` (security.ubuntu.com connection failed), so download/check/commit were
+  skipped. Not re-run: `rerun-failed-jobs` returns 403 from cloud. The previous run (after PR #6) passed in full.
+  Candidate fix (owner's call): `continue-on-error: true` on that step.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
