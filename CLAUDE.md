@@ -148,7 +148,7 @@ A3D) and measures are in `PLAN.md`.
    release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
 5. (Done 2026-11-30.) Lifter MotionBERT-Lite; gate (e) failed on the arms; owner chose (i): report with the flag.
 6. (Done 2026-11-30.) Freeze 38a7e73, scored once: `results/score/README.md`. Do not re-run for a new number;
-   any change goes to AMENDMENTS.md. (Original text: freeze, then score once (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
+   any change goes to AMENDMENTS.md (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. README results + a GIF; then update the owner's profile line (section 5) — the owner does that from local.
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there
    is "which measures can be trusted from that angle", not "which angle to film from". From the camera poses
