@@ -3,3 +3,4 @@ work/
 *.c3d
 *.onnx
 __pycache__/
+overlays/

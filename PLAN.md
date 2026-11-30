@@ -57,7 +57,7 @@ median 3.5 cm). OBP has not reported the single-camera case or pitching measures
 ## Events and timing
 - Release (decided 2026-11-30, owner chose option (ii)): the first video index at which a gap between ball and
   fingers is visible, judged by eye on the dev cameras 17 and 21 only → **index 975** (both cameras: ball at the
-  fingertips at 974, gap at 975; `results/task1/release_17_21_970_978.jpg`). OBP's 950 (contributor,
+  fingertips at 974, gap at 975; checked by eye on video frames, image not kept in the repo). OBP's 950 (contributor,
   `release_keypoints.csv`, window 935–964) shows the ball still in the hand in every camera looked at (17, 19, 21);
   event values at 950 are reported as a sensitivity row, next to the declared ±2 frames.
 - Foot contact (computed 2026-11-30, `src/theia_ref.py`): `measures.foot_contact` on Theia's lead (right) ankle
