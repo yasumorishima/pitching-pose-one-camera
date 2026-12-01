@@ -1,6 +1,6 @@
 # Frozen scoring results (run once, 2026-11-30, cloud)
 
-One throw, one athlete (OBP `BaseballThrow_001`, 62.7 mph, left-handed). Freeze commit `38a7e73`; code `src/score.py`.
+One throw, one athlete (OBP `BaseballThrow_001`, 62.7 mph, left-handed). Freeze commit `4407c22` (was `38a7e73`, see `HISTORY_REWRITE.md`); code `src/score.py`.
 Data: The OpenBiomechanics Project, Driveline Baseball — CC BY-NC-SA 4.0. Numbers and figures here: CC BY-NC-SA 4.0.
 
 Gate R2 vs R1: median joint residual after the similarity fit **2.0 cm** (≤ 5 cm, pass; n = 3600).
