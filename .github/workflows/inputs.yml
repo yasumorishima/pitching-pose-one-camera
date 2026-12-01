@@ -35,6 +35,7 @@ jobs:
       - name: Tests (gates must fail on planted defects)
         run: python -m pytest -q tests
       - name: List the OBP-CV MEGA backup folder (looking for other Theia-scored trials; informational)
+        continue-on-error: true  # informational only; an apt/network failure here must not skip the steps below
         run: |
           mkdir -p inputs
           sudo apt-get install -y -qq megatools > /dev/null

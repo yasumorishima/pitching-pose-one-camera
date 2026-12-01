@@ -138,6 +138,8 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   section in `results/score/README.md`). Closest to centre field: cam16 (3° off); to catcher-side three-quarter on the
   throwing-arm side: cam19 (8.5° off); none near the glove side (cam18 32° off). Elbow flexion, release 975 ± 10:
   cam16 RMSE 2D 74° / 3D 87°; cam19 2D 9.6° / 3D 104° (A3D spike to 129° at release vs Theia 11.3°).
+- 2026-12-01 (cloud): `inputs.yml` MEGA step set to `continue-on-error: true` (owner: articles later). Merging this
+  runs `inputs.yml` on push to main (it watches its own file).
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -180,8 +182,7 @@ A3D) and measures are in `PLAN.md`.
    any change goes to AMENDMENTS.md (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. (Done 2026-11-30.) README + GIF; profile README entry (PR #24 there).
 8. (Done 2026-12-01.) Broadcast-like views: `results/score/README.md`, last section.
-No task is left. Candidates only if the owner asks: articles (JP/EN) on the result; `continue-on-error` for the
-MEGA step in `inputs.yml`.
+No task is left. Later (owner, 2026-12-01): articles (JP/EN) on the result.
 
 ## How to run
 - In cloud: `pip install gdown==5.2.0 opencv-python-headless==4.10.0.84 ezc3d==1.7.2 rtmlib==0.0.16
