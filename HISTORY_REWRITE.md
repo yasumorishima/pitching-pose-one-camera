@@ -26,5 +26,10 @@ ab7d2df→b32d5a4, b4a286e→0bb7a05, b66b1cf→76c442d, c299c89→668e12b, c7b4
 d144adf→f3ba038, d787476→0b4982a, d9f066e→8c8d5c9, db906c8→7add25f, dd18b2d→62ecbe1, e00a004→93bcb36,
 e0cab72→1be3515, e1d7417→acac1ab, eab2376→8090d95, eabad7b→7577784, f9896f4→cfbcb96.
 
+Full IDs (old side: only these survive; the full old→new map was not kept):
+- FREEZE: old `38a7e733b7c307061d0f816b48322852ebae3ac8` → new `4407c22047f546656ae130aa1c2fdcdabc75a83b`
+- score once: new `640ef795e550c4b4242bd6557e065b892d71a88d` (old full ID not kept)
+- main before the rewrite: old `ca86ae40328e3cf785367927de55fd2aa7412f78` → new `614661fa51ea2d1b9a0a3b29bb383aab6812d923`
+
 The scoring was still run once after the freeze: in the rewritten history `640ef79` (score) descends from
 `4407c22` (FREEZE) and `git diff 4407c22 640ef79 -- src/` is empty.
