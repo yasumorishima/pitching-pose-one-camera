@@ -117,6 +117,8 @@ CC BY-NC; Ultralytics AGPL → not used)
   `fit_code_available: false`; splat `theia.py` segment map and `data["rotations"]`; LICENSE-DATA wording.
 
 ## Freeze declaration (2026-11-30, before any single-view measure was compared with a reference)
+Freeze commit `4407c22` (was `38a7e73` before the 2026-12-01 history rewrite; old → new IDs in
+`HISTORY_REWRITE.md`); scored once in `640ef79` (was `eebc673`).
 All values live in `src/score.py` (`FREEZE`), `src/lift3d.py`, `src/reference3d.py`, `src/theia_ref.py`.
 - Throwing arm left, lead leg right. Events (video index): release 975, foot contact 861; sensitivity ±2 frames
   (max |error|) and release 950 (OBP's statement). C3D offset +1 primary; 0 and +0.5 (linear interpolation).

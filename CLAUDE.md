@@ -127,6 +127,13 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   removed from `main`; the log lines above that name them now refer to checks made by eye, with the numbers kept.
   They (and the first GIF, commit of PR #12) remain in git history: removing them there needs a history rewrite
   + force push, which cloud cannot do (owner's call, from local).
+- 2026-12-01 (PC session + RPi5, owner chose option B): repository deleted and re-created with the same name after
+  `git filter-repo` removed the 8 athlete-image paths from all history (44 commits, branch-tip trees unchanged).
+  Commit IDs changed: FREEZE 38a7e73 → **4407c22**, score eebc673 → **640ef79**, full table `HISTORY_REWRITE.md`;
+  older commit IDs, PR numbers (#1–#15) and Actions run IDs above refer to the old repository. Rulesets
+  "protect-default-branch" (block deletion + force push) on main here, on baseball-cv `master` and on the profile
+  `main` (set from the PC). Cloud: re-cloned (old working copy deleted), history checked: only images are
+  `one_camera_skeleton.gif` and `timeseries_18_19_16.png`. Never push a branch made from the old history.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
@@ -165,7 +172,7 @@ A3D) and measures are in `PLAN.md`.
 4. (Done 2026-11-30.) R1 = `src/theia_ref.py` (+Z up confirmed; lead foot right; foot contact video 861,
    release 975). Joint arrays only in `work/`; re-create with `python src/theia_ref.py`.
 5. (Done 2026-11-30.) Lifter MotionBERT-Lite; gate (e) failed on the arms; owner chose (i): report with the flag.
-6. (Done 2026-11-30.) Freeze 38a7e73, scored once: `results/score/README.md`. Do not re-run for a new number;
+6. (Done 2026-11-30.) Freeze 4407c22 (was 38a7e73), scored once: `results/score/README.md`. Do not re-run for a new number;
    any change goes to AMENDMENTS.md (all six cameras, both arms, offsets 0 / +0.5 / +1, events ±2 frames).
 7. (Done 2026-11-30.) README + GIF; profile README entry (PR #24 there).
 8. (Added 2026-11-29, after scoring only.) Broadcast footage has a fixed camera angle, so the useful answer there

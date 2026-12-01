@@ -2,7 +2,8 @@
 
 **How much of a pitch's mechanics can one camera measure, and from which angle?**
 
-Status: **scored once** (2026-11-30) after every setting was frozen in commit `38a7e73`
+Status: **scored once** (2026-11-30) after every setting was frozen in commit `4407c22`
+(was `38a7e73` before the 2026-12-01 history rewrite, see [`HISTORY_REWRITE.md`](HISTORY_REWRITE.md))
 ([`PLAN.md`](PLAN.md), "Freeze declaration"). Full tables: [`results/score/README.md`](results/score/README.md).
 One throw by one athlete — a case study, not a rule for every pitcher or every camera.
 
