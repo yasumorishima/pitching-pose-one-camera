@@ -169,6 +169,7 @@ A3D) and measures are in `PLAN.md`.
    Numbers and figures derived from the data are CC BY-NC-SA 4.0; code MIT. Never name the club whose job
    posting the owner uses as a yardstick (the data source credit to Driveline is required and fine).
 6. One throw, one athlete: never write population claims or "phone" claims.
+7. Never suggest paid plans, upgrades or paid services (e.g. GitHub Pro), not even as a side note. If a feature is not available for free, say so and work around it for free or leave it (owner, 2026-12-01).
 
 ## Next tasks (in order)
 1. (Done 2026-11-30, see Progress log.) Detector's left = ball hand; cam17/19 height difference = viewpoint.
