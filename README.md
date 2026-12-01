@@ -35,6 +35,10 @@ Driveline Baseball, CC BY-NC-SA 4.0.*
   single uncalibrated camera has to. Cameras 17 and 21 were used for development and are listed separately in the
   full tables.
 
+## Related
+- Tool for your own clip (pitcher or batter), built on this study: [baseball-cv `video_pose.py`](https://github.com/yasumorishima/baseball-cv#your-own-video-pitcher-or-batter)
+- Real phone clips and their evaluation: [video-pose-eval](https://github.com/yasumorishima/video-pose-eval) 🔒 *(private, clips, labels and evaluation)*
+
 ## How it was done
 | Step | What |
 |---|---|
