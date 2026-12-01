@@ -1,0 +1,156 @@
+{
+ "window_video": [
+  965,
+  985
+ ],
+ "note": "post-hoc, frozen code; RMSE over the window, value at release 975",
+ "views": {
+  "centre_field": [
+   {
+    "camera": 16,
+    "off_by_deg": 3.1
+   },
+   {
+    "camera": 15,
+    "off_by_deg": 33.7
+   }
+  ],
+  "catcher_side_three_quarter_arm_side": [
+   {
+    "camera": 19,
+    "off_by_deg": 8.5
+   },
+   {
+    "camera": 21,
+    "off_by_deg": 30.5
+   }
+  ],
+  "catcher_side_three_quarter_glove_side": [
+   {
+    "camera": 18,
+    "off_by_deg": 32.3
+   },
+   {
+    "camera": 19,
+    "off_by_deg": 66.5
+   }
+  ]
+ },
+ "cameras": {
+  "15": {
+   "azimuth": -146.3,
+   "role": "scored",
+   "A3D_gate_e_pass": false,
+   "A2D_elbow_flexion": {
+    "rmse_window": 16.8,
+    "n": 16,
+    "at_release_1cam": null,
+    "at_release_theia": 11.3
+   },
+   "A3D_elbow_flexion": {
+    "rmse_window": 27.6,
+    "n": 21,
+    "at_release_1cam": 38.6,
+    "at_release_theia": 11.3
+   },
+   "A3D_layback_proxy": {
+    "rmse_window": null,
+    "n": 0,
+    "at_release_1cam": 33.6,
+    "at_release_theia": null
+   }
+  },
+  "16": {
+   "azimuth": -176.9,
+   "role": "scored",
+   "A3D_gate_e_pass": false,
+   "A2D_elbow_flexion": {
+    "rmse_window": 74.0,
+    "n": 21,
+    "at_release_1cam": 31.5,
+    "at_release_theia": 11.3
+   },
+   "A3D_elbow_flexion": {
+    "rmse_window": 87.1,
+    "n": 21,
+    "at_release_1cam": 106.9,
+    "at_release_theia": 11.3
+   },
+   "A3D_layback_proxy": {
+    "rmse_window": null,
+    "n": 0,
+    "at_release_1cam": 11.1,
+    "at_release_theia": null
+   }
+  },
+  "18": {
+   "azimuth": -69.8,
+   "role": "scored",
+   "A3D_gate_e_pass": false,
+   "A2D_elbow_flexion": {
+    "rmse_window": 18.9,
+    "n": 21,
+    "at_release_1cam": 23.5,
+    "at_release_theia": 11.3
+   },
+   "A3D_elbow_flexion": {
+    "rmse_window": 73.7,
+    "n": 21,
+    "at_release_1cam": 83.6,
+    "at_release_theia": 11.3
+   },
+   "A3D_layback_proxy": {
+    "rmse_window": null,
+    "n": 0,
+    "at_release_1cam": 62.8,
+    "at_release_theia": null
+   }
+  },
+  "19": {
+   "azimuth": 29.0,
+   "role": "scored",
+   "A3D_gate_e_pass": false,
+   "A2D_elbow_flexion": {
+    "rmse_window": 9.6,
+    "n": 21,
+    "at_release_1cam": 6.9,
+    "at_release_theia": 11.3
+   },
+   "A3D_elbow_flexion": {
+    "rmse_window": 103.9,
+    "n": 21,
+    "at_release_1cam": 129.2,
+    "at_release_theia": 11.3
+   },
+   "A3D_layback_proxy": {
+    "rmse_window": null,
+    "n": 0,
+    "at_release_1cam": 0.3,
+    "at_release_theia": null
+   }
+  },
+  "21": {
+   "azimuth": 68.0,
+   "role": "dev",
+   "A3D_gate_e_pass": false,
+   "A2D_elbow_flexion": {
+    "rmse_window": 7.6,
+    "n": 20,
+    "at_release_1cam": 0.1,
+    "at_release_theia": 11.3
+   },
+   "A3D_elbow_flexion": {
+    "rmse_window": 82.7,
+    "n": 21,
+    "at_release_1cam": 83.6,
+    "at_release_theia": 11.3
+   },
+   "A3D_layback_proxy": {
+    "rmse_window": null,
+    "n": 0,
+    "at_release_1cam": 87.4,
+    "at_release_theia": null
+   }
+  }
+ }
+}

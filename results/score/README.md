@@ -80,3 +80,20 @@ Figure: `timeseries_18_19_16.png` (knee, elbow, trunk tilt for cameras 18, 19, 1
 Reading notes: the 2D trunk tilt is unsigned (angle from image vertical), so it cannot show the backward lean before
 foot contact that R1 shows as negative; A3D uses image vertical as 'up'. Elbow spikes come from frames where the 2D
 detector lost the arm. Vs R1 and vs R2₋c are close, so most of the error is the single view, not the reference.
+
+## Broadcast-like views, elbow around release (post-hoc, task 8)
+Added after the scoring, with the frozen code unchanged (`tools/broadcast_view.py` → `broadcast_view.json`).
+Window: release 975 ± 10 video frames; Theia's elbow flexion at release 11.3°.
+
+| broadcast view | closest camera | off by | elbow RMSE 2D / 3D lift | elbow at release: 1 camera 2D / 3D vs Theia |
+|---|---|---|---|---|
+| centre field (behind the pitcher) | 16 | 3° | 74° / 87° | 31.5° / 106.9° vs 11.3° |
+| catcher side, three-quarter, throwing-arm side | 19 | 8.5° | 9.6° / 104° | 6.9° / 129.2° vs 11.3° |
+
+- From behind (camera 16) the elbow around release is not measurable in 2D or 3D.
+- From the catcher-side three-quarter view (camera 19) the 2D image angle stays within about 10° here, but the
+  3D lift fails badly (a spike to ~130° at release; also visible in `timeseries_18_19_16.png`).
+- The layback proxy is undefined for Theia at release (elbow less than 30° flexed), so it cannot be scored there.
+- No camera is close to a glove-side three-quarter view (nearest, camera 18, is 32° away).
+- Our cameras are 4–5 m away at 21–32° elevation; broadcast cameras are far away with long lenses, so the
+  perspective differs. One throw, one athlete.
