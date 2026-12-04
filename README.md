@@ -1,5 +1,28 @@
 # pitching-pose-one-camera
 
+## ひと目でわかる（野球ファン向けの説明）
+
+**問い:** 投球フォームは、カメラ 1 台だけでどこまで測れるか？ どの向きから撮るのがいいか？
+
+**やったこと:** Driveline Baseball の公開データ（OpenBiomechanics Project）に、1 球を 8 台のカメラ（1 秒 360 コマ）で
+同時に撮った動画があります。8 台分を組み合わせて作った 3D の動き（Theia3D）を「正解」とし、**カメラ 1 台ずつで測った
+角度**と比べました。比べる前に設定をすべて固定し（commit `4407c22`）、採点は 1 回だけ行いました。
+
+<p align="center"><img src="results/score/camera_map.png" alt="8台のカメラの位置と、1台だけで測ったときのひざとひじの誤差" width="560"></p>
+
+**わかったこと:**
+- **ひざの角度は撮る向きしだい。** 投手の前・グラブ側寄り（カメラ 18）からなら 4°、真後ろ（カメラ 16）からは 28° ずれました。
+- **ひじの角度は、どのカメラ 1 台でも測れませんでした**（14〜39° のずれ。3D に変換する AI を使っても 25〜41°）。
+- 体の傾きは、1 台の画像上では 20〜60° ずれました。
+- 8 台全部を使えば 2〜4° のずれで収まるので、ずれの原因は「カメラが 1 台しかないこと」です。
+
+<p align="center"><img src="results/score/error_bars.png" alt="カメラ1台ごとの、ひざ・ひじ・体の傾きの誤差" width="640"></p>
+
+**注意:** 1 人・1 球だけの事例です。どの投手・どのカメラにも当てはまるとは限らず、スマホでの精度を測ったものでもありません。
+自分の動画で試す道具は [baseball-cv の video_pose](https://github.com/yasumorishima/baseball-cv#your-own-video-pitcher-or-batter) にあります。
+
+---
+
 **How much of a pitch's mechanics can one camera measure, and from which angle?**
 
 Status: **scored once** (2026-11-30) after every setting was frozen in commit `4407c22`

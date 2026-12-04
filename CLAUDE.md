@@ -141,6 +141,11 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
 - 2026-12-01 (cloud): `inputs.yml` MEGA step set to `continue-on-error: true` (owner: articles later). Merging this
   runs `inputs.yml` on push to main (it watches its own file).
 
+- 2026-12-04 (cloud, owner: README easy for non-engineers, with images): `tools/make_readme_figures.py` draws
+  `results/score/camera_map.png` (top view of the 8 cameras, coloured by A2D knee RMSE) and `error_bars.png` (knee / elbow
+  / trunk A2D RMSE per scored camera, 8-camera floor) **from the frozen score.json / camera_geometry.json only** (nothing
+  re-scored; values printed and checked against the README table). README opens with a plain-Japanese summary.
+
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
 |---|---|---|
