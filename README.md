@@ -12,11 +12,24 @@
 
 **わかったこと:**
 - **ひざの角度は撮る向きしだい。** 投手の前・グラブ側寄り（カメラ 18）からなら 4°、真後ろ（カメラ 16）からは 28° ずれました。
-- **ひじの角度は、どのカメラ 1 台でも測れませんでした**（14〜39° のずれ。3D に変換する AI を使っても 25〜41°）。
+- **ひじの角度は、この方式ではどのカメラ 1 台でも測れませんでした**（14〜39° のずれ。3D に変換する AI を使っても 25〜41°）。
 - 体の傾きは、1 台の画像上では 20〜60° ずれました。
 - 8 台全部を使えば 2〜4° のずれで収まるので、ずれの原因は「カメラが 1 台しかないこと」です。
 
 <p align="center"><img src="results/score/error_bars.png" alt="カメラ1台ごとの、ひざ・ひじ・体の傾きの誤差" width="640"></p>
+
+### 2026 年の AI で測り直したら
+ここまでは 2023 年ごろの方式（画像から 2D の関節を見つけ、それを 3D に変換）の結果です。2026 年 11 月に公開された、**画像から直接
+3D の体を推定するモデル**（[InstantHMR](https://github.com/Naturalpad-studio/InstantHMR)）で、同じ動画を同じ採点方法で測りました（2026-12-22）。
+
+<p align="center"><img src="results/score/a3i_skeleton.gif" alt="1台のカメラから復元した3Dの骨格。正解、2023年の方式、2026年のモデルを並べたもの" width="720"></p>
+
+- **関節の位置のずれは、ほぼ半分になりました**（6 台の平均で 13 cm → 7 cm）。骨の長さも投球の間ほぼ一定です。
+- **ひじは 6 台すべてで改善**（25〜41° → 11〜23°）。それでもまだ「正確に測れる」とは言えません。
+- **体の前後の傾きは、カメラの傾きを補正すれば 5〜14°**（以前は同じ補正をしても 10〜35°）。
+- **ひざは良くなっていません。** 前から右寄り（カメラ 18）や右横（カメラ 22）では、以前の方式のほうが正確でした（3〜5° に対して 20〜22°）。
+
+<p align="center"><img src="results/score/a3i_vs_a3d.png" alt="カメラごとの、2023年の方式と2026年のモデルのずれの比較" width="820"></p>
 
 **注意:** 1 人・1 球だけの事例です。どの投手・どのカメラにも当てはまるとは限らず、スマホでの精度を測ったものでもありません。
 自分の動画で試す道具は [baseball-cv の video_pose](https://github.com/yasumorishima/baseball-cv#your-own-video-pitcher-or-batter) にあります。
@@ -58,6 +71,29 @@ Driveline Baseball, CC BY-NC-SA 4.0.*
   single uncalibrated camera has to. Cameras 17 and 21 were used for development and are listed separately in the
   full tables.
 
+## A 2026 image-to-3D model on the same videos (A3I, added 2026-12-22)
+Plan and code were committed before scoring ([`PLAN_A3I.md`](PLAN_A3I.md), 75cc10e), then scored once with the frozen functions; the frozen
+numbers above are unchanged. Not blind: the earlier results were known. InstantHMR medium, default settings, no calibration, no tuning.
+RMSE against Theia3D over the six scored cameras, range (mean):
+
+| measure | A3D, 2D keypoints + 2023 lifter | A3I, 2026 image-to-3D | A3I lower on | better (≥ 5 of 6)? |
+|---|---|---|---|---|
+| mean joint error, per-frame fit (median) | 9.1–16.9 cm (13.0) | **5.3–8.7 cm (7.1)** | 6/6 | (no rule set) |
+| elbow flexion | 25–41° (31) | **11–23° (16)** | 6/6 | yes |
+| trunk tilt, image vertical | 12–30° (21) | 7–29° (18) | 4/6 | no |
+| trunk tilt, true vertical | 10–35° (19) | **5–14° (9)** | 6/6 | yes |
+| arm slot, true vertical | 21–41° (32) | **9–22° (15)** | 6/6 | yes |
+| layback proxy | 22–54° (36) | **11–24° (17)** | 5/6 | yes |
+| stride (leg lengths) | 0.11–0.31 (0.18) | **0.08–0.15 (0.10)** | 5/6 | yes |
+| knee flexion | **2.6**–19° (10) | 9–22° (15) | 4/6 | no |
+| hip-shoulder separation, true vertical | 9–45° (26) | 14–22° (19) | 4/6 | no |
+
+- No angle is within 10° from every camera. Trunk tilt is on 4 of 6 with the true vertical, the knee on 2, arm slot on 1, the elbow on none.
+- "True vertical" uses the camera's tilt (21–28° here, from the calibration), which a phone could get from its tilt sensor; both arms get it.
+- Bone lengths vary by at most 4–5 % (A3D: 20–30 %, over the 10 % limit): the model has a body skeleton inside.
+- The knee got worse exactly where the simple methods were good (cameras 18 and 22): the new model does not replace a good side view.
+- All cameras and measures: [`results/score/a3i.json`](results/score/a3i.json). Weights: SAM License, non-commercial, never committed.
+
 ## Related
 - Tool for your own clip (pitcher or batter), built on this study: [baseball-cv `video_pose.py`](https://github.com/yasumorishima/baseball-cv#your-own-video-pitcher-or-batter)
 - Real phone clips and their evaluation: [video-pose-eval](https://github.com/yasumorishima/video-pose-eval) 🔒 *(private, clips, labels and evaluation)*
@@ -70,6 +106,7 @@ Driveline Baseball, CC BY-NC-SA 4.0.*
 | Checks | cameras in sync within 0.7 frame; throwing arm = left (fastest wrist, all 8 cameras agree); release = frame 975, where the ball leaves the hand on video (OBP's 950 kept as a sensitivity row) |
 | References | R1 = Theia3D joint centres (+Z up checked); R2₋c = RANSAC triangulation from the other 7 cameras |
 | Single camera | A2D = angles in the image; A3D = MotionBERT-Lite lift of the same keypoints |
+| Single camera, 2026 | A3I = InstantHMR, 3D body directly from each frame (`src/mesh3d.py`, `tools/score_a3i.py`) |
 | Freeze | every number pinned in one commit before any comparison, then scored once |
 | Gates | each check verified with planted defects (`tools/mutate_*.sh`) |
 

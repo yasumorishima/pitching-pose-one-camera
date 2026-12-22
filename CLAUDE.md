@@ -145,6 +145,12 @@ The owner starts a cloud session (environment 「クラウド許可1」, full ne
   `results/score/camera_map.png` (top view of the 8 cameras, coloured by A2D knee RMSE) and `error_bars.png` (knee / elbow
   / trunk A2D RMSE per scored camera, 8-camera floor) **from the frozen score.json / camera_geometry.json only** (nothing
   re-scored; values printed and checked against the README table). README opens with a plain-Japanese summary.
+- 2026-12-22 (cloud, owner: "recent AI has moved on, look at it"): new arm A3I = InstantHMR (2026-11, image to 3D body, runs on CPU ~0.4 s/frame
+  per core; `src/mesh3d.py`), plan + code committed first (`PLAN_A3I.md`, 75cc10e), scored once (`tools/score_a3i.py`,
+  `results/score/a3i.json`); frozen results untouched and reproduced by the script. Six scored cameras: joint error 13.0 → 7.1 cm, elbow
+  31 → 16° (6/6), trunk with true vertical 19 → 9° (6/6); knee not better (cameras 18 / 22 worse). Looked at but not run: SAM 3D
+  Body (weights need an accepted access request; do not use third-party copies), LoopPose (2D only, COCO AP 68-74, below RTMPose-m 75), RF-Keypoint (no
+  weights yet). arXiv 2603.04864 (pitching from broadcast video) claims < 1° on 16/18 metrics; no code or data, reference system not named.
 
 ## Cloud reachability (measured 2026-11-01, cloud session)
 | Check | Result | Proof |
